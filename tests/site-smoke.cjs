@@ -104,18 +104,28 @@ async function waitForPublishedSite() {
     await mobile.goto(SITE, { waitUntil: "networkidle", timeout: 60000 });
     for (const width of [390, 360, 320]) {
       await mobile.setViewportSize({ width, height: 844 });
-      const layout = await mobile.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        document: document.documentElement.scrollWidth,
-        researchNavVisible: (() => {
-          const link = document.querySelector('.nav-links a[href="#research"]');
-          return !!link && getComputedStyle(link).display !== "none" && link.getBoundingClientRect().width > 0;
-        })(),
-        themeVisible: (() => {
-          const el = document.querySelector("#themeMode");
-          return !!el && el.getBoundingClientRect().width > 0;
-        })()
-      }));
+      const layout = await mobile.evaluate(() => {
+        const viewport = document.documentElement.clientWidth;
+        const overflowing = [...document.querySelectorAll("body *")].map(el => {
+          const rect = el.getBoundingClientRect();
+          return { tag: el.tagName, id: el.id, className: typeof el.className === "string" ? el.className.slice(0,100) : "", left: Math.round(rect.left*10)/10, right: Math.round(rect.right*10)/10, width: Math.round(rect.width*10)/10 };
+        }).filter(el => el.right > viewport + 1 || el.left < -1).slice(0,20);
+        return {
+          viewport, document: document.documentElement.scrollWidth, overflowing,
+          researchNavVisible: (() => {
+            const link = document.querySelector('.nav-links a[href="#research"]');
+            return !!link && getComputedStyle(link).display !== "none" && link.getBoundingClientRect().width > 0;
+          })(),
+          themeVisible: (() => {
+            const el = document.querySelector("#themeMode");
+            return !!el && el.getBoundingClientRect().width > 0;
+          })()
+        };
+      });
+      if (layout.document > layout.viewport + 1) {
+        await mobile.screenshot({ path: path.join(OUT, `mobile-overflow-${width}.png`), fullPage: true });
+        fs.writeFileSync(path.join(OUT, `overflow-${width}.json`), JSON.stringify(layout, null, 2));
+      }
       assert.ok(layout.document <= layout.viewport + 1, `horizontal overflow at ${width}px: ${JSON.stringify(layout)}`);
       assert.equal(layout.researchNavVisible, true, `research navigation must remain visible at ${width}px`);
       assert.equal(layout.themeVisible, true, `theme selector must remain visible at ${width}px`);
