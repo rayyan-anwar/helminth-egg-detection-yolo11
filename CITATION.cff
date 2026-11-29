@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "YOLO11n-Based Detection of Four Helminth Egg Categories in Faecal-Smear Microscopy Images"
+type: software
+authors:
+  - family-names: Anwar
+    given-names: Rayyan
+  - family-names: Tasleem
+    given-names: Riza
+repository-code: "https://github.com/rayyan-anwar/helminth-egg-detection-yolo11"
+url: "https://rayyan-anwar.github.io/helminth-egg-detection-yolo11/"
+abstract: "A preliminary YOLO11n object-detection research project for four helminth egg categories in faecal-smear microscopy images. The repository documents a selected 400-image experiment, training provenance, evaluation metrics, limitations, and research materials."
+keywords:
+  - helminths
+  - microscopy
+  - object detection
+  - YOLO11n
+  - medical image analysis
+  - parasitology
