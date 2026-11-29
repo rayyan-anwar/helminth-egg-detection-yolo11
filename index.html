@@ -967,6 +967,30 @@
       }
     }
 
+
+    /* Mobile navigation: keep all essential controls reachable without overflow. */
+    @media (max-width: 580px) {
+      .nav { flex-wrap: wrap; row-gap: 8px; }
+      .nav-links {
+        flex: 1 0 100%;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 2px;
+      }
+      .nav-links .mode-toggle { min-height: 36px; }
+      .nav-links #threeDMode { flex: 0 0 auto; }
+      .nav-links .theme-control { flex: 1 1 132px; min-width: 0; }
+      .nav-links .theme-select { width: 100%; min-width: 0; }
+      .nav-links .nav-cta { flex: 0 0 auto; }
+    }
+    @media (max-width: 360px) {
+      .nav-links { gap: 6px; }
+      .nav-links .mode-toggle { padding-inline: 8px; font-size: .72rem; }
+      .nav-links .theme-control { flex-basis: 118px; }
+    }
+
 </style>
 </head>
 
@@ -1553,8 +1577,20 @@ for result in results:
   const loc=gl.getAttribLocation(program,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   const uRes=gl.getUniformLocation(program,"res"), uTime=gl.getUniformLocation(program,"tm"), uPtr=gl.getUniformLocation(program,"ptr");
   let active=false, raf=0, start=0, px=0, py=0;
-  function resize(){ const r=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5), w=Math.max(1,Math.floor(r.width*dpr)), h=Math.max(1,Math.floor(r.height*dpr)); if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);} }
-  function draw(now){ if(!active)return; resize(); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uRes,canvas.width,canvas.height); gl.uniform1f(uTime,(now-start)/1000); gl.uniform2f(uPtr,px,py); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); raf=requestAnimationFrame(draw); }
+  function resize(){ const r=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.25), w=Math.max(1,Math.floor(r.width*dpr)), h=Math.max(1,Math.floor(r.height*dpr)); if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);} }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(now){
+    if(!active)return;
+    resize();
+    gl.clearColor(0,0,0,0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uRes,canvas.width,canvas.height);
+    gl.uniform1f(uTime,reduceMotion?0:(now-start)/1000);
+    gl.uniform2f(uPtr,px,py);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!reduceMotion) raf=requestAnimationFrame(draw);
+    else raf=0;
+  }
   const specimen = canvas.parentElement;
   function setActive(on){
     active=on;
