@@ -515,6 +515,13 @@
     }
 
     .media-card { padding: 10px; }
+    .research-figure-grid { align-items:stretch; }
+    .research-figure { min-width:0; overflow:hidden; }
+    .research-figure > a { display:block; overflow:hidden; background:rgba(127,127,127,.06); }
+    .research-figure img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; padding:10px; transition:transform .25s ease; }
+    .research-figure > a:hover img { transform:scale(1.025); }
+    .research-figure > a:focus-visible { outline:3px solid var(--cyan); outline-offset:-3px; }
+    @media (prefers-reduced-motion: reduce) { .research-figure img { transition:none; } }
     .media-card img {
       display: block;
       width: 100%;
@@ -1177,7 +1184,7 @@
         Test subset: 60 images and 147 annotated object instances. Evaluation settings: image size 320, confidence threshold 0.001, NMS IoU threshold 0.45, Ultralytics 8.4.181. Evaluation is dated 5 November 2026.
       </div>
       <div class="note" style="margin-top:12px">
-        <strong>Recorded detection error analysis:</strong> 107 true positives (TP), 37 false positives (FP) and 40 false negatives (FN) under the documented matching analysis. These counts describe object-level outcomes on this selected subset and should not be interpreted as patient-level diagnostic results.
+        <strong>Separate detection error-analysis record:</strong> 107 true positives (TP), 37 false positives (FP) and 40 false negatives (FN), using confidence 0.25, NMS IoU 0.70 and ground-truth matching IoU 0.50. This is a separate analysis protocol from the aggregate metrics above (confidence 0.001; NMS IoU 0.45); the counts must not be combined with those aggregate metrics. They describe object-level outcomes, not patient-level diagnostic results.
       </div>
 
       <div class="glass table-card" style="margin-top:18px">
@@ -1220,6 +1227,37 @@
       </div>
       <div class="note">
         These are object-detection metrics on a selected test subset, not patient-level clinical diagnostic sensitivity or specificity. The test subset was also used in exploratory evaluations under other settings during development; possible test-set reuse is disclosed. An earlier evaluation using NMS IoU 0.70 is documented in the repository README and is not a like-for-like comparison.
+      </div>
+
+      <div class="section-head" style="margin-top:34px">
+        <div><div class="kicker">Evaluation artefacts</div><h3>Training and validation diagnostics.</h3></div>
+        <p>Repository figures are shown with their documented scope; validation plots are not presented as held-out test results.</p>
+      </div>
+      <div class="grid grid-two research-figure-grid">
+        <article class="glass media-card research-figure">
+          <a href="research_figures/01_baseline_validation_performance.png" target="_blank" rel="noopener noreferrer"><img src="research_figures/01_baseline_validation_performance.png" alt="Baseline validation performance curves" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Baseline validation performance</h3><p>Validation metrics recorded during model training.</p></div>
+        </article>
+        <article class="glass media-card research-figure">
+          <a href="research_figures/02_baseline_loss_curves.png" target="_blank" rel="noopener noreferrer"><img src="research_figures/02_baseline_loss_curves.png" alt="Baseline training and validation loss curves" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Training and validation loss</h3><p>Loss trajectories from the recorded baseline run.</p></div>
+        </article>
+        <article class="glass media-card research-figure">
+          <a href="research_figures/03_baseline_learning_rate.png" target="_blank" rel="noopener noreferrer"><img src="research_figures/03_baseline_learning_rate.png" alt="Baseline learning-rate schedule" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Learning-rate schedule</h3><p>Recorded learning-rate progression during training.</p></div>
+        </article>
+        <article class="glass media-card research-figure">
+          <a href="research_figures/05_corrected_classwise_error_analysis.png" target="_blank" rel="noopener noreferrer"><img src="research_figures/05_corrected_classwise_error_analysis.png" alt="Corrected class-wise detection error analysis" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Class-wise error analysis</h3><p>Corrected object-level error analysis; consult the figure and its accompanying record for protocol details.</p></div>
+        </article>
+        <article class="glass media-card research-figure">
+          <a href="research_figures/07_validation_missed_detection_confidence_comparison.png" target="_blank" rel="noopener noreferrer"><img src="research_figures/07_validation_missed_detection_confidence_comparison.png" alt="Validation missed-detection confidence comparison" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Validation confidence diagnostic</h3><p>A validation-set diagnostic, not an additional held-out test result.</p></div>
+        </article>
+        <article class="glass media-card research-figure">
+          <a href="figures/confusion_matrix_normalized.png" target="_blank" rel="noopener noreferrer"><img src="figures/confusion_matrix_normalized.png" alt="Normalized confusion matrix for the documented detector evaluation" loading="lazy" decoding="async"></a>
+          <div class="media-copy"><h3>Normalized confusion matrix</h3><p>Class-level detection outcomes; interpret alongside the evaluation protocol and source result files.</p></div>
+        </article>
       </div>
     </section>
 
