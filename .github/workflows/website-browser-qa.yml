@@ -1,0 +1,35 @@
+name: Website browser QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop, mobile, theme and WebGL smoke tests
+        run: npm run test:site
+      - name: Upload browser screenshots and test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helminth-vision-browser-qa
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
