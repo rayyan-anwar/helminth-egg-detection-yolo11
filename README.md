@@ -316,6 +316,18 @@ This repository is a research record for a preliminary computer-vision experimen
 
 </div>
 
-## Website source
+## Project website
 
-The newer Floot-based research showcase source is archived in [website-source/](website-source/README.md). The repository-root [index.html](index.html) remains the existing standalone static website.
+The repository-root [`index.html`](index.html) is the standalone, responsive project website. It uses plain HTML, CSS, and JavaScript; no build step, package installation, or server-side runtime is required. Supporting images and animations are loaded from the repository's `assets/` folder.
+
+### Publish with GitHub Pages
+
+1. Open the repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then click **Save**.
+5. Wait for the Pages deployment to finish. GitHub will show the published URL in **Settings → Pages** (normally `https://rayyan-anwar.github.io/helminth-egg-detection-yolo11/`).
+
+The website is a research communication page, not a clinically validated diagnostic system. Confirm all author details and project claims before public release.
+
+The earlier Floot source snapshot is retained in [`website-source/`](website-source/README.md) for reference; GitHub Pages serves the standalone root `index.html`, not that archived source.
