@@ -1356,20 +1356,20 @@ for result in results:
 
       if (reduceMotion || !("IntersectionObserver" in window)) {
         sections.forEach(section => section.classList.add("visible"));
-        return;
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.10 });
+
+        sections.forEach(section => observer.observe(section));
       }
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.10 });
-
-      sections.forEach(section => observer.observe(section));
-
+      /* Keep interactive controls active even when reduced-motion is enabled. */
       const modeButton = document.getElementById("threeDMode");
       const scene = document.getElementById("heroScene");
       if (modeButton) {
