@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b14">
-  <meta name="description" content="A collaborative research project exploring YOLO11n for four-class helminth egg detection in microscopy images.">
+  <meta name="description" content="Research website documenting a preliminary YOLO11n four-class helminth egg detection study, dataset, methodology, evaluation results and limitations.">
   <meta name="color-scheme" content="dark">
-  <title>Helminth Vision — Research Team</title>
+  <title>Helminth Egg Detection Research | Helminth Vision</title>
 
   <style>
     :root {
@@ -854,29 +854,35 @@
       <div class="section-head">
         <div>
           <div class="kicker">03 / Evaluation</div>
-          <h2>Baseline performance.</h2>
+          <h2>Held-out evaluation results.</h2>
         </div>
-        <p>Recorded rerun metrics, reported separately for validation and the held-out test split.</p>
+        <p>Documented test evaluation, with object-detection metrics and class-wise average precision reported separately.</p>
       </div>
 
       <div class="grid">
         <article class="glass card">
-          <span class="pill">HELD-OUT TEST · 5 NOV 2026</span>
-          <div class="metric">73.48<span class="cyan">%</span></div>
-          <p>mAP@50</p>
-          <p>mAP@50:95 — <strong>55.84%</strong></p>
-        </article>
-        <article class="glass card">
           <span class="pill">PRECISION</span>
           <div class="metric">77.56<span class="cyan">%</span></div>
-          <p>Recorded object-detection precision</p>
+          <p>Object-detection precision</p>
         </article>
         <article class="glass card">
-          <span class="pill">TEST SUBSET</span>
-          <div class="metric">60</div>
-          <p>Test images</p>
-          <p>147 annotated object instances.</p>
+          <span class="pill">RECALL</span>
+          <div class="metric">63.89<span class="cyan">%</span></div>
+          <p>Object-detection recall</p>
         </article>
+        <article class="glass card">
+          <span class="pill">MAP@50</span>
+          <div class="metric">73.48<span class="cyan">%</span></div>
+          <p>Mean average precision at IoU 0.50</p>
+        </article>
+        <article class="glass card">
+          <span class="pill">MAP@50:95</span>
+          <div class="metric">55.84<span class="cyan">%</span></div>
+          <p>Mean AP averaged over IoU 0.50–0.95</p>
+        </article>
+      </div>
+      <div class="note">
+        Test subset: 60 images and 147 annotated object instances. Evaluation settings: image size 320, confidence threshold 0.001, NMS IoU threshold 0.45, Ultralytics 8.4.181. Evaluation is dated 5 November 2026.
       </div>
 
       <div class="glass table-card" style="margin-top:18px">
@@ -904,12 +910,21 @@
         </div>
       </div>
 
+      <div class="glass table-card" style="margin-top:18px">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Class</th><th>AP@50</th><th>AP@50:95</th></tr></thead>
+            <tbody>
+              <tr><td><em>Ascaris lumbricoides</em> (ASC.)</td><td>95.39%</td><td>76.73%</td></tr>
+              <tr><td>Hookworm (HKW.)</td><td>55.06%</td><td>46.38%</td></tr>
+              <tr><td><em>Schistosoma mansoni</em> (SCH.)</td><td>62.68%</td><td>40.02%</td></tr>
+              <tr><td><em>Trichuris trichiura</em> (TRI.)</td><td>80.78%</td><td>60.21%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <div class="note">
-        Recorded settings: image size 320, confidence threshold 0.001, NMS IoU threshold 0.45,
-        Ultralytics 8.4.181. These are object-detection metrics on the selected test split,
-        not patient-level clinical diagnostic sensitivity or specificity. A separate earlier
-        evaluation used NMS IoU 0.7 and is documented in the repository README; its values
-        are not merged with this evaluation record.
+        These are object-detection metrics on a selected test subset, not patient-level clinical diagnostic sensitivity or specificity. The test subset was also used in exploratory evaluations under other settings during development; possible test-set reuse is disclosed. An earlier evaluation using NMS IoU 0.70 is documented in the repository README and is not a like-for-like comparison.
       </div>
     </section>
 
@@ -1089,15 +1104,17 @@ for result in results:
           <div class="kicker">08 / Project contributors</div>
           <h2>Project contributors.</h2>
         </div>
-        <p>Names are listed without assigning individual contribution roles.</p>
+        <p>Author information is presented as supplied for this research project.</p>
       </div>
       <div class="grid grid-two">
         <article class="glass card">
           <h3>Rayyan Anwar</h3>
+          <p>Independent Researcher · Corresponding author</p>
+          <p><a class="text-link" href="mailto:anwarrayyan8979@gmail.com">anwarrayyan8979@gmail.com</a></p>
         </article>
         <article class="glass card">
-          <h3>Miss Riza Tasleem</h3>
-          <p>M.Sc. Zoology, Semester 2.</p>
+          <h3>Riza Tasleem</h3>
+          <p>M.Sc. Zoology candidate, Haldaur Degree College, affiliated with Guru Jambeshwar University, Moradabad, India.</p>
         </article>
       </div>
     </section>
@@ -1105,7 +1122,7 @@ for result in results:
     <section class="section reveal" id="references">
       <div class="section-head">
         <div>
-          <div class="kicker">08 / Sources</div>
+          <div class="kicker">09 / Sources</div>
           <h2>Research references.</h2>
         </div>
         <p>Persistent links to the dataset record, related publication and source repository.</p>
