@@ -11,18 +11,19 @@
 
   <style>
     :root {
-      --bg: #070b14;
-      --bg-soft: #0c1322;
-      --glass: rgba(20, 30, 49, .57);
-      --glass-strong: rgba(24, 37, 59, .78);
-      --stroke: rgba(210, 233, 255, .14);
-      --stroke-light: rgba(230, 246, 255, .23);
-      --cyan: #8beaff;
-      --blue: #8aa9ff;
-      --violet: #b4a2ff;
-      --text: #f1f6ff;
-      --muted: #a5b2c8;
-      --green: #8ee6c0;
+      /* REFIRE-inspired research palette */
+      --bg: #003135;
+      --bg-soft: #024950;
+      --glass: rgba(2, 73, 80, .72);
+      --glass-strong: rgba(0, 49, 53, .88);
+      --stroke: rgba(175, 221, 229, .18);
+      --stroke-light: rgba(175, 221, 229, .34);
+      --cyan: #0FA4AF;
+      --blue: #AFDDE5;
+      --violet: #964734;
+      --text: #eaf9fa;
+      --muted: #afd0d3;
+      --green: #8be0d4;
       --radius: 25px;
       --shadow: 0 25px 90px rgba(0, 0, 0, .28);
     }
@@ -39,9 +40,9 @@
       min-width: 320px;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 8% 8%, rgba(42, 104, 165, .20), transparent 34%),
-        radial-gradient(ellipse at 92% 22%, rgba(105, 85, 191, .15), transparent 31%),
-        radial-gradient(ellipse at 50% 70%, rgba(30, 116, 142, .09), transparent 40%),
+        radial-gradient(ellipse at 12% 8%, rgba(15, 164, 175, .22), transparent 36%),
+        radial-gradient(ellipse at 90% 22%, rgba(150, 71, 52, .16), transparent 31%),
+        radial-gradient(ellipse at 50% 75%, rgba(175, 221, 229, .07), transparent 42%),
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
@@ -718,6 +719,53 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* Teal editorial palette and interactive 3D presentation */
+    .nav { background: rgba(0, 49, 53, .82); }
+    .brand-mark { background: linear-gradient(135deg, #AFDDE5, #0FA4AF 68%, #964734); }
+    .brand-name span, .kicker, th { color: #0FA4AF; }
+    .btn-primary { background: linear-gradient(120deg, #AFDDE5, #0FA4AF 72%, #964734); }
+    .eyebrow { color: #AFDDE5; border-color: rgba(15,164,175,.35); background: rgba(15,164,175,.10); }
+    .pill { color: #AFDDE5; border-color: rgba(15,164,175,.3); background: rgba(15,164,175,.10); }
+    .science-panel { transform-style: preserve-3d; perspective: 1100px; }
+    .specimen { background:
+      radial-gradient(ellipse at 50% 48%, rgba(15,164,175,.26), transparent 55%),
+      linear-gradient(rgba(175,221,229,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(175,221,229,.06) 1px, transparent 1px),
+      rgba(0,49,53,.84); }
+    .egg-art { transform: translateZ(38px) rotate(-23deg); background:
+      radial-gradient(ellipse at 30% 24%, rgba(255,255,255,.72), transparent 18%),
+      radial-gradient(ellipse at 58% 58%, rgba(15,164,175,.55), transparent 55%),
+      linear-gradient(130deg, rgba(175,221,229,.62), rgba(2,73,80,.18)); }
+    .target { transform: translateZ(55px); border-color: #AFDDE5; }
+    .science-panel { box-shadow: 0 35px 90px rgba(0,0,0,.35), 0 0 55px rgba(15,164,175,.12); }
+    .mode-toggle {
+      border: 1px solid rgba(175,221,229,.28); border-radius: 12px;
+      padding: 8px 12px; color: #AFDDE5; background: rgba(15,164,175,.10);
+      cursor: pointer; white-space: nowrap; font-size: .82rem; font-weight: 700;
+      transition: background .25s, transform .25s, border-color .25s;
+    }
+    .mode-toggle:hover, .mode-toggle[aria-pressed="true"] {
+      background: rgba(15,164,175,.26); border-color: #0FA4AF; transform: translateY(-1px);
+    }
+    .hero-art { perspective: 1200px; --rx: 0deg; --ry: 0deg; }
+    .hero-art .science-panel { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .18s ease-out; }
+    .three-d-mode .hero-art .science-panel { transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(28px); }
+    .three-d-mode .hero-art .orb { filter: blur(4px); opacity: .95; }
+    .three-d-mode .hero-art .orbit { border-color: rgba(15,164,175,.42); }
+    .three-d-mode .glass.card, .three-d-mode .media-card, .three-d-mode .formula-card {
+      transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .three-d-mode .glass.card:hover, .three-d-mode .media-card:hover, .three-d-mode .formula-card:hover {
+      transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-7px);
+      box-shadow: 0 28px 60px rgba(0,0,0,.34), 0 0 28px rgba(15,164,175,.12);
+    }
+    .three-d-mode .section-head h2 { text-shadow: 0 8px 30px rgba(15,164,175,.14); }
+    @media (max-width: 900px) { .mode-toggle { font-size: .75rem; padding: 7px 9px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-art .science-panel { transition: none; }
+    }
+
   </style>
 </head>
 
@@ -734,6 +782,7 @@
         <a href="#results">Results</a>
         <a href="#science">Science</a>
         <a href="#limitations">Integrity</a>
+        <button class="mode-toggle" id="threeDMode" type="button" aria-pressed="false">3D mode <span aria-hidden="true">◇</span></button>
         <a class="nav-cta" href="https://github.com/rayyan-anwar/helminth-egg-detection-yolo11" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </nav>
@@ -759,7 +808,7 @@
       </div>
     </div>
 
-    <div class="hero-art" aria-label="Illustrative scientific visualization">
+    <div class="hero-art" id="heroScene" aria-label="Illustrative three-dimensional scientific visualization">
       <div class="orb"></div>
       <div class="orbit"></div>
       <div class="orbit orbit-two"></div>
@@ -1187,6 +1236,31 @@ for result in results:
       }, { threshold: 0.10 });
 
       sections.forEach(section => observer.observe(section));
+
+      const modeButton = document.getElementById("threeDMode");
+      const scene = document.getElementById("heroScene");
+      if (modeButton) {
+        modeButton.addEventListener("click", () => {
+          const enabled = document.body.classList.toggle("three-d-mode");
+          modeButton.setAttribute("aria-pressed", String(enabled));
+          modeButton.innerHTML = enabled
+            ? '3D mode on <span aria-hidden="true">◆</span>'
+            : '3D mode <span aria-hidden="true">◇</span>';
+        });
+      }
+      if (scene && window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+        scene.addEventListener("pointermove", event => {
+          const rect = scene.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          scene.style.setProperty("--ry", (x * 16) + "deg");
+          scene.style.setProperty("--rx", (-y * 12) + "deg");
+        });
+        scene.addEventListener("pointerleave", () => {
+          scene.style.setProperty("--rx", "0deg");
+          scene.style.setProperty("--ry", "0deg");
+        });
+      }
     })();
   </script>
 </body>
