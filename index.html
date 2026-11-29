@@ -774,6 +774,18 @@
     body.blue-theme .mode-toggle { color:#c8e5ff; border-color:rgba(135,190,255,.3); background:rgba(73,184,255,.12); }
     body.blue-theme .mode-toggle:hover, body.blue-theme .mode-toggle[aria-pressed="true"] { background:rgba(73,184,255,.28);border-color:#49b8ff; }
     #themeMode { margin-left:4px; }
+    .theme-select {
+      appearance: none;
+      -webkit-appearance: none;
+      min-width: 142px;
+      padding: 9px 34px 9px 13px;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .theme-select option { color:#eaf9fa; background:#003135; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
     .hero-art .science-panel { transition:transform .22s ease-out, box-shadow .3s ease; }
     .three-d-mode .hero-art .science-panel { box-shadow:0 40px 100px rgba(0,0,0,.42),0 0 65px rgba(15,164,175,.22); }
     .three-d-mode .hero-art .egg-art { transform:rotate(-23deg) translateZ(30px) scale(1.06); filter:drop-shadow(0 12px 24px rgba(15,164,175,.22)); }
@@ -915,7 +927,16 @@
         <a href="#results">Results</a>
         <a href="#science">Science</a>
         <a href="#limitations">Integrity</a>
-        <button class="mode-toggle" id="threeDMode" type="button" aria-pressed="false">3D mode <span aria-hidden="true">◇</span></button><button class="mode-toggle" id="themeMode" type="button" aria-pressed="false">Blue theme <span aria-hidden="true">◈</span></button>
+        <button class="mode-toggle" id="threeDMode" type="button" aria-pressed="false">3D mode <span aria-hidden="true">◇</span></button><label class="theme-control">
+          <span class="sr-only">Choose colour theme</span>
+          <select class="mode-toggle theme-select" id="themeMode" aria-label="Choose colour theme">
+            <option value="teal">Teal theme</option>
+            <option value="blue">Blue theme</option>
+            <option value="midnight">Midnight theme</option>
+            <option value="white">White theme</option>
+            <option value="lavender">Lavender theme</option>
+          </select>
+        </label>
         <a class="nav-cta" href="https://github.com/rayyan-anwar/helminth-egg-detection-yolo11" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </nav>
@@ -1399,39 +1420,39 @@ for result in results:
 
 <script>
 (() => {
-  const button = document.getElementById("themeMode");
-  if (!button) return;
-  const themes = [
-    { id: "teal", label: "Teal" },
-    { id: "blue", label: "Blue" },
-    { id: "midnight", label: "Midnight" },
-    { id: "white", label: "White" },
-    { id: "lavender", label: "Lavender" }
-  ];
-  const classes = ["blue-theme", "theme-midnight", "theme-white", "theme-lavender"];
-  const apply = (id) => {
-    document.body.classList.remove(...classes);
+  const selector = document.getElementById("themeMode");
+  if (!selector) return;
+  const themes = ["teal", "blue", "midnight", "white", "lavender"];
+  const themeClasses = ["blue-theme", "theme-midnight", "theme-white", "theme-lavender"];
+
+  const applyTheme = (id) => {
+    if (!themes.includes(id)) id = "teal";
+    document.body.classList.remove(...themeClasses);
     if (id === "blue") document.body.classList.add("blue-theme");
-    if (id !== "teal" && id !== "blue") document.body.classList.add("theme-" + id);
-    const active = themes.find(theme => theme.id === id) || themes[0];
-    button.innerHTML = "Theme: " + active.label + ' <span aria-hidden="true">◈</span>';
-    button.setAttribute("aria-label", "Current theme: " + active.label + ". Activate to change theme.");
-    button.setAttribute("aria-pressed", String(id !== "teal"));
+    else if (id !== "teal") document.body.classList.add("theme-" + id);
+
+    selector.value = id;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", id === "white" ? "#ffffff" : id === "lavender" ? "#dee2ff" : id === "midnight" ? "#000000" : id === "blue" ? "#06152d" : "#003135");
+    if (meta) {
+      const colors = {
+        teal: "#003135",
+        blue: "#06152d",
+        midnight: "#000000",
+        white: "#ffffff",
+        lavender: "#dee2ff"
+      };
+      meta.setAttribute("content", colors[id]);
+    }
     try { localStorage.setItem("helminth-vision-theme", id); } catch (_) {}
   };
-  let current = "teal";
+
+  let initialTheme = "teal";
   try {
     const saved = localStorage.getItem("helminth-vision-theme");
-    if (themes.some(theme => theme.id === saved)) current = saved;
+    if (themes.includes(saved)) initialTheme = saved;
   } catch (_) {}
-  apply(current);
-  button.addEventListener("click", () => {
-    const index = themes.findIndex(theme => theme.id === current);
-    current = themes[(index + 1) % themes.length].id;
-    apply(current);
-  });
+  applyTheme(initialTheme);
+  selector.addEventListener("change", () => applyTheme(selector.value));
 })();
 </script>
 </body>
