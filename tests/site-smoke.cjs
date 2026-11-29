@@ -86,10 +86,11 @@ async function waitForPublishedSite() {
     assert.equal(await desktop.locator("body").evaluate(el => el.classList.contains("three-d-mode")), false, "3D mode must toggle off");
     await desktop.screenshot({ path: path.join(OUT, "desktop.png"), fullPage: true });
 
-    const imageResults = await desktop.locator("img").evaluateAll(images => images.map(img => ({
-      src: img.getAttribute("src"), alt: img.getAttribute("alt"),
-      loaded: img.complete && img.naturalWidth > 0
-    })));
+    const imageResults = await desktop.locator("img").evaluateAll(async images => {
+      images.forEach(img => { img.loading = "eager"; });
+      await Promise.all(images.map(img => img.decode().catch(() => null)));
+      return images.map(img => ({ src: img.getAttribute("src"), alt: img.getAttribute("alt"), loaded: img.complete && img.naturalWidth > 0 }));
+    });
     assert.ok(imageResults.length > 0, "research images should exist");
     assert.ok(imageResults.every(img => img.alt && img.alt.trim()), "all images must have alt text");
     assert.ok(imageResults.every(img => img.loaded), `all research images should load: ${JSON.stringify(imageResults.filter(img => !img.loaded))}`);
