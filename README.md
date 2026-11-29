@@ -48,7 +48,9 @@ Research objectives:
 ## 2. Authors
 
 - **Rayyan Anwar** — Independent Researcher, India
-- **Riza Tasleem** — M.Sc. Zoology, Semester 2; Haldaur Degree College, affiliated with Guru Jambeshwar University, India
+- **Riza Tasleem** — M.Sc. Zoology candidate (final year), Haldaur Degree College, Haldaur, Bijnor, Uttar Pradesh, affiliated with Guru Jambheshwar University, Moradabad, India
+
+**Project leadership:** Rayyan Anwar and Riza Tasleem — Joint Project Leads.
 
 ## 3. Dataset and classes
 
