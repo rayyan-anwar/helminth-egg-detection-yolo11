@@ -355,7 +355,7 @@
 
     .glass-shader { display:none; position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
     .three-d-mode .glass-shader { display:block; }
-    .three-d-mode .specimen .egg-art { opacity:0; }
+    .three-d-mode .specimen.shader-active .egg-art { opacity:0; }
     .three-d-mode .specimen .target { z-index:2; }
     .three-d-mode .specimen .scan { z-index:3; }
 
@@ -1555,8 +1555,42 @@ for result in results:
   let active=false, raf=0, start=0, px=0, py=0;
   function resize(){ const r=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5), w=Math.max(1,Math.floor(r.width*dpr)), h=Math.max(1,Math.floor(r.height*dpr)); if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);} }
   function draw(now){ if(!active)return; resize(); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uRes,canvas.width,canvas.height); gl.uniform1f(uTime,(now-start)/1000); gl.uniform2f(uPtr,px,py); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); raf=requestAnimationFrame(draw); }
-  function setActive(on){ active=on; if(active){start=performance.now();resize();if(!raf)raf=requestAnimationFrame(draw);canvas.dataset.shader="active";}else{if(raf)cancelAnimationFrame(raf);raf=0;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);canvas.dataset.shader="idle";} }
-  canvas.parentElement.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2;py=((e.clientY-r.top)/r.height-.5)*-2;},{passive:true});
+  const specimen = canvas.parentElement;
+  function setActive(on){
+    active=on;
+    if(active){
+      start=performance.now();
+      resize();
+      specimen.classList.add("shader-active");
+      canvas.dataset.shader="active";
+      if(!raf) raf=requestAnimationFrame(draw);
+    } else {
+      if(raf) cancelAnimationFrame(raf);
+      raf=0;
+      gl.clearColor(0,0,0,0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      specimen.classList.remove("shader-active");
+      canvas.dataset.shader="idle";
+    }
+  }
+  canvas.addEventListener("webglcontextlost",event=>{
+    event.preventDefault();
+    active=false;
+    if(raf) cancelAnimationFrame(raf);
+    raf=0;
+    specimen.classList.remove("shader-active");
+    canvas.dataset.shader="context-lost";
+  });
+  canvas.addEventListener("webglcontextrestored",()=>{
+    canvas.dataset.shader="reload-required";
+    specimen.classList.remove("shader-active");
+  });
+  specimen.addEventListener("pointermove",e=>{
+    const r=canvas.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    px=((e.clientX-r.left)/r.width-.5)*2;
+    py=((e.clientY-r.top)/r.height-.5)*-2;
+  },{passive:true});
   toggle.addEventListener("click",()=>setTimeout(()=>setActive(document.body.classList.contains("three-d-mode")),0));
   window.addEventListener("resize",()=>{if(active)resize();},{passive:true});
   setActive(document.body.classList.contains("three-d-mode"));
