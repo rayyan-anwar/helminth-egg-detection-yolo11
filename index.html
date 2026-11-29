@@ -1022,7 +1022,39 @@
       .nav-links .theme-control { flex-basis: 118px; }
     }
 
-</style>
+
+    /* Mobile overflow containment: keep wide data tables scrollable inside their cards. */
+    .table-card, .table-wrap { min-width:0; max-width:100%; }
+    .table-wrap {
+      display:block;
+      width:100%;
+      overflow-x:auto;
+      overflow-y:hidden;
+      overscroll-behavior-inline:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    .table-wrap table { width:max-content; min-width:100%; }
+    @media (max-width:580px) {
+      .hero-art { min-width:0; overflow:hidden; }
+      .orbit {
+        width:min(275px, calc(100vw - 52px));
+        height:auto;
+        aspect-ratio:1;
+      }
+      .orbit-two {
+        width:min(225px, calc(100vw - 92px));
+        height:auto;
+        aspect-ratio:1;
+      }
+      .table-card { width:100%; }
+      .table-wrap { width:100%; }
+    }
+    @media (max-width:360px) {
+      .orbit { width:min(250px, calc(100vw - 60px)); }
+      .orbit-two { width:min(205px, calc(100vw - 100px)); }
+    }
+
+  </style>
 </head>
 
 <body>
