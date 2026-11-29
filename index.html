@@ -1000,8 +1000,11 @@
       .nav-links a { padding-block: 4px; }
       .nav { flex-wrap: wrap; row-gap: 8px; }
       .nav-links {
-        flex: 1 0 100%;
+        flex: 1 1 100%;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 8px;
