@@ -532,6 +532,13 @@
       border: 1px solid rgba(195, 224, 255, .09);
       background: rgba(0, 0, 0, .2);
     }
+    /* Research plots retain their complete axes and labels rather than cropping. */
+    .research-figure img {
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      padding: 10px;
+    }
 
     .media-copy { padding: 14px 11px 11px; }
     .media-copy h3 { margin: 0 0 5px; font-size: 1rem; }
@@ -981,6 +988,10 @@
 
     /* Mobile navigation: keep all essential controls reachable without overflow. */
     @media (max-width: 580px) {
+      /* Restore the section links hidden by the tablet layout. */
+      .nav-links a:not(.nav-cta) { display: inline-flex; }
+      .nav-links { font-size: .74rem; }
+      .nav-links a { padding-block: 4px; }
       .nav { flex-wrap: wrap; row-gap: 8px; }
       .nav-links {
         flex: 1 0 100%;
