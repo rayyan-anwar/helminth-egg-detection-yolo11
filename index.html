@@ -905,6 +905,56 @@
       background: linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.08));
       box-shadow: inset 0 1px rgba(255,255,255,.48),0 8px 28px rgba(0,0,0,.18);
     }
+
+    /* Stronger liquid-glass depth and moving specular highlights in 3D mode */
+    .three-d-mode .glass,
+    .three-d-mode .mode-toggle,
+    .three-d-mode .btn {
+      background:
+        linear-gradient(125deg,rgba(255,255,255,.20),rgba(255,255,255,.035) 42%,rgba(255,255,255,.075) 72%,rgba(170,220,255,.13)),
+        color-mix(in srgb,var(--glass) 54%,transparent);
+      -webkit-backdrop-filter: blur(42px) saturate(205%);
+      backdrop-filter: blur(42px) saturate(205%);
+    }
+    .three-d-mode .glass::after {
+      z-index: 1;
+      background:
+        linear-gradient(112deg,transparent 12%,rgba(255,255,255,.16) 27%,transparent 43%),
+        radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.18),transparent 42%);
+      background-size: 220% 100%,100% 100%;
+      background-position: 120% 0,0 0;
+      opacity: .7;
+      transition: background-position 1.1s ease, opacity .5s ease;
+    }
+    .three-d-mode .glass:hover::after {
+      background-position: -30% 0,0 0;
+      opacity: .95;
+    }
+    .three-d-mode .glass.card,
+    .three-d-mode .media-card,
+    .three-d-mode .formula-card,
+    .three-d-mode .reference-card {
+      transform-style: preserve-3d;
+      box-shadow:
+        0 26px 72px rgba(0,0,0,.24),
+        inset 0 1px 1px rgba(255,255,255,.48),
+        inset 0 -1px rgba(255,255,255,.10),
+        0 0 36px rgba(125,205,255,.10);
+    }
+    .three-d-mode .glass.card:hover,
+    .three-d-mode .media-card:hover,
+    .three-d-mode .formula-card:hover,
+    .three-d-mode .reference-card:hover {
+      transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-8px) scale(1.008);
+    }
+    .three-d-mode .nav {
+      background:
+        linear-gradient(120deg,rgba(255,255,255,.20),rgba(255,255,255,.035) 55%,rgba(170,220,255,.10)),
+        color-mix(in srgb,var(--glass-strong) 58%,transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .three-d-mode .glass::after { transition:none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .three-d-mode .glass, .three-d-mode .mode-toggle, .three-d-mode .btn {
         transition: none;
