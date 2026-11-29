@@ -779,6 +779,51 @@
     .three-d-mode .hero-art .egg-art { transform:rotate(-23deg) translateZ(30px) scale(1.06); filter:drop-shadow(0 12px 24px rgba(15,164,175,.22)); }
     .three-d-mode .hero-art .target { transform:translateZ(65px); }
     @media(max-width:900px){ #themeMode{margin-left:0;} }
+
+    /* Accessible multi-theme system: teal, blue, midnight, white, lavender */
+    body.theme-midnight {
+      --bg:#000000; --bg-soft:#14213d; --glass:rgba(20,33,61,.78);
+      --glass-strong:rgba(0,0,0,.92); --stroke:rgba(252,163,17,.22);
+      --stroke-light:rgba(252,163,17,.48); --cyan:#fca311; --blue:#e5e5e5;
+      --violet:#fca311; --text:#ffffff; --muted:#e5e5e5; --green:#fca311;
+      background:radial-gradient(ellipse at 12% 8%,rgba(252,163,17,.16),transparent 36%),
+      radial-gradient(ellipse at 90% 22%,rgba(20,33,61,.5),transparent 31%),#000;
+    }
+    body.theme-midnight .orb { background:radial-gradient(circle,rgba(252,163,17,.22),rgba(20,33,61,.06) 70%); }
+    body.theme-midnight .egg-art { border-color:rgba(252,163,17,.7); }
+    body.theme-white {
+      --bg:#ffffff; --bg-soft:#e5e5e5; --glass:rgba(255,255,255,.86);
+      --glass-strong:rgba(255,255,255,.96); --stroke:rgba(20,33,61,.14);
+      --stroke-light:rgba(20,33,61,.28); --cyan:#fca311; --blue:#14213d;
+      --violet:#fca311; --text:#14213d; --muted:#475569; --green:#176b57;
+      --shadow:0 20px 65px rgba(20,33,61,.10);
+      background:radial-gradient(ellipse at 12% 8%,rgba(252,163,17,.12),transparent 36%),
+      radial-gradient(ellipse at 90% 22%,rgba(20,33,61,.08),transparent 31%),#fff;
+    }
+    body.theme-white .glass { background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(229,229,229,.68)),var(--glass); }
+    body.theme-white .orb { background:radial-gradient(circle,rgba(252,163,17,.18),rgba(20,33,61,.03) 70%); }
+    body.theme-white .egg-art { border-color:rgba(20,33,61,.42); }
+    body.theme-lavender {
+      --bg:#dee2ff; --bg-soft:#cbc0d3; --glass:rgba(254,234,250,.82);
+      --glass-strong:rgba(254,234,250,.94); --stroke:rgba(74,65,91,.18);
+      --stroke-light:rgba(74,65,91,.34); --cyan:#8e9aaf; --blue:#4b465d;
+      --violet:#efd3d7; --text:#302b3a; --muted:#625d70; --green:#426b65;
+      --shadow:0 22px 70px rgba(72,62,91,.13);
+      background:radial-gradient(ellipse at 12% 8%,rgba(239,211,215,.7),transparent 36%),
+      radial-gradient(ellipse at 90% 22%,rgba(142,154,175,.25),transparent 31%),#dee2ff;
+    }
+    body.theme-lavender .glass { background:linear-gradient(145deg,rgba(254,234,250,.92),rgba(203,192,211,.48)),var(--glass); }
+    body.theme-lavender .orb { background:radial-gradient(circle,rgba(142,154,175,.24),rgba(239,211,215,.08) 70%); }
+    body.theme-lavender .egg-art { border-color:rgba(142,154,175,.75); }
+    body.theme-midnight .mode-toggle, body.theme-white .mode-toggle, body.theme-lavender .mode-toggle {
+      color:var(--text); border-color:var(--stroke-light); background:var(--glass);
+    }
+    body.theme-midnight .mode-toggle[aria-pressed="true"], body.theme-white .mode-toggle[aria-pressed="true"], body.theme-lavender .mode-toggle[aria-pressed="true"] {
+      border-color:var(--cyan); background:color-mix(in srgb,var(--cyan) 18%,transparent);
+    }
+    #themeMode { min-width:132px; }
+    @media(max-width:900px){ #themeMode{min-width:0;} }
+
 </style>
 </head>
 
@@ -1277,7 +1322,42 @@ for result in results:
     })();
   </script>
 
-<script>(() => { const b=document.getElementById('themeMode'); if(!b)return; b.addEventListener('click',()=>{const enabled=document.body.classList.toggle('blue-theme');b.setAttribute('aria-pressed',String(enabled));b.innerHTML=enabled?'Teal theme <span aria-hidden="true">◈</span>':'Blue theme <span aria-hidden="true">◈</span>';}); })();
+<script>
+(() => {
+  const button = document.getElementById("themeMode");
+  if (!button) return;
+  const themes = [
+    { id: "teal", label: "Teal" },
+    { id: "blue", label: "Blue" },
+    { id: "midnight", label: "Midnight" },
+    { id: "white", label: "White" },
+    { id: "lavender", label: "Lavender" }
+  ];
+  const classes = ["blue-theme", "theme-midnight", "theme-white", "theme-lavender"];
+  const apply = (id) => {
+    document.body.classList.remove(...classes);
+    if (id === "blue") document.body.classList.add("blue-theme");
+    if (id !== "teal" && id !== "blue") document.body.classList.add("theme-" + id);
+    const active = themes.find(theme => theme.id === id) || themes[0];
+    button.innerHTML = "Theme: " + active.label + ' <span aria-hidden="true">◈</span>';
+    button.setAttribute("aria-label", "Current theme: " + active.label + ". Activate to change theme.");
+    button.setAttribute("aria-pressed", String(id !== "teal"));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", id === "white" ? "#ffffff" : id === "lavender" ? "#dee2ff" : id === "midnight" ? "#000000" : id === "blue" ? "#06152d" : "#003135");
+    try { localStorage.setItem("helminth-vision-theme", id); } catch (_) {}
+  };
+  let current = "teal";
+  try {
+    const saved = localStorage.getItem("helminth-vision-theme");
+    if (themes.some(theme => theme.id === saved)) current = saved;
+  } catch (_) {}
+  apply(current);
+  button.addEventListener("click", () => {
+    const index = themes.findIndex(theme => theme.id === current);
+    current = themes[(index + 1) % themes.length].id;
+    apply(current);
+  });
+})();
 </script>
 </body>
 </html>
